@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171717">
-  <title>Dranoelon | Enlaces oficiales</title>
+  <title>Dranoelon Links</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -14,39 +14,62 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 50px 20px;
-      background: #171717;
-      color: #ffffff;
+      background: #111;
       font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .side-image {
+      position: fixed;
+      top: 0;
+      width: 50%;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .left-image {
+      left: 0;
+    }
+
+    .right-image {
+      right: 0;
+    }
+
+    .panel {
+      position: relative;
+      z-index: 1;
+      width: 360px;
+      min-height: 520px;
+      padding: 35px 25px;
+      background: #7041A6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       text-align: center;
     }
 
-    main {
-      width: 100%;
-      max-width: 480px;
-      margin: auto;
+    .avatar {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid white;
+      margin-bottom: 12px;
     }
 
-.avatar {
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #ffffff;
-  margin-bottom: 12px;
-}
-
-h1 {
-  font-size: 36px;
-  margin-bottom: 8px;
-}
-
-    .description {
-      color: #bdbdbd;
-      margin-bottom: 35px;
+    h1 {
+      color: white;
+      margin: 0 0 28px;
+      font-size: 32px;
     }
 
     .links {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -54,47 +77,65 @@ h1 {
 
     .links a {
       display: block;
-      padding: 17px;
-      border: 1px solid #444;
-      border-radius: 12px;
+      padding: 14px;
+      background: black;
       color: white;
       text-decoration: none;
       font-weight: bold;
-      background: #252525;
-      transition: background 0.2s;
+      font-size: 16px;
     }
 
     .links a:hover {
-      background: #383838;
+      background: #333;
     }
 
-    footer {
-      margin-top: 45px;
-      color: #777;
-      font-size: 13px;
+    @media (max-width: 700px) {
+      body {
+        align-items: stretch;
+      }
+
+      .side-image {
+        width: 50%;
+      }
+
+      .panel {
+        width: 85%;
+        min-height: 100vh;
+        margin: auto;
+        padding-top: 45px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <img src="images/nueva_foto_de_perfil_2026_aea_by_dranoelon.png"
-     alt="Avatar de Dranoelon"
-     class="avatar">
+
+  <img class="side-image left-image"
+       src="images/leonidas_el_cazador_2025__by_dranoelon.png"
+       alt="Leonidas">
+
+  <img class="side-image right-image"
+       src="images/bluecore_final_design_by_dranoelon.png"
+       alt="Bluecore">
+
+  <main class="panel">
+
+    <img class="avatar"
+         src="images/nueva_foto_de_perfil_2026_aea_by_dranoelon.png"
+         alt="Avatar de Dranoelon">
+
     <h1>Dranoelon</h1>
-    <p class="description">Mis enlaces oficiales</p>
 
     <nav class="links">
-      <a href="#" >Galería de dibujos</a>
-      <a href="#" >Cómics</a>
-      <a href="#" >DeviantArt</a>
-      <a href="#" >Instagram</a>
-      <a href="#" >YouTube</a>
-      <a href="#" >Apoyar a Dranoelon</a>
+      <a href="#">Mis dibujos</a>
+      <a href="#">GlobalComix</a>
+      <a href="#">Webtoon</a>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Ko-fi</a>
     </nav>
 
-    <footer>
-      © Dranoelon
-    </footer>
   </main>
+
 </body>
 </html>
