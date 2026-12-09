@@ -13,26 +13,35 @@
       box-sizing: border-box;
     }
 
+    /* DISTRIBUCIÓN GENERAL */
+
     body {
       min-height: 100vh;
       min-height: 100svh;
       width: 100%;
       background: #111;
       font-family: Arial, sans-serif;
+
       display: flex;
       align-items: stretch;
+      justify-content: center;
+
       overflow-x: hidden;
     }
 
-    /* IMÁGENES LATERALES */
+    /* ILUSTRACIONES LATERALES */
 
     .side-image {
       display: block;
-      flex: 1 1 0;
-      min-width: 0;
-      width: 0;
+
+      flex: 0 1 auto;
+      width: auto;
+
       height: 100vh;
       height: 100svh;
+
+      max-width: calc((100vw - 400px) / 2);
+
       object-fit: contain;
       background: #111;
     }
@@ -41,16 +50,22 @@
 
     .panel {
       position: relative;
+
       flex: 0 0 400px;
       width: 400px;
+
       height: 100vh;
       height: 100svh;
+
       padding: 35px 25px;
+
       background: #7041A6;
+
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+
       text-align: center;
     }
 
@@ -59,9 +74,12 @@
     .avatar {
       width: 110px;
       height: 110px;
+
       object-fit: cover;
+
       border-radius: 50%;
       border: 3px solid white;
+
       margin-bottom: 15px;
     }
 
@@ -77,6 +95,7 @@
 
     .links {
       width: 100%;
+
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -85,12 +104,16 @@
     .links a {
       display: block;
       width: 100%;
+
       padding: 14px;
+
       background: #000;
       color: #fff;
+
       text-decoration: none;
       font-size: 16px;
       font-weight: bold;
+
       transition: background 0.2s;
     }
 
@@ -98,38 +121,53 @@
       background: #333;
     }
 
-    /* MÓVILES */
+    /* ADAPTACIÓN PARA MÓVILES */
 
     @media (max-width: 700px) {
+
       body {
         flex-direction: column;
+        align-items: center;
       }
 
       .side-image {
         flex: none;
+
         width: 100%;
         height: auto;
+
+        max-width: 100%;
         max-height: 35svh;
+
         object-fit: contain;
       }
 
       .panel {
         flex: none;
+
         width: 100%;
         height: auto;
         min-height: 100svh;
+
+        padding: 35px 25px;
       }
+
     }
+
   </style>
 </head>
 
 <body>
+
+  <!-- IMAGEN IZQUIERDA: LEONIDAS -->
 
   <img
     class="side-image"
     src="images/leonidas_el_cazador_2025__by_dranoelon.png"
     alt="Leonidas"
   >
+
+  <!-- PANEL CENTRAL -->
 
   <main class="panel">
 
@@ -151,6 +189,8 @@
     </nav>
 
   </main>
+
+  <!-- IMAGEN DERECHA: BLUECORE -->
 
   <img
     class="side-image"
