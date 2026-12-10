@@ -13,7 +13,7 @@
       box-sizing: border-box;
     }
 
-    /* DISTRIBUCIÓN GENERAL */
+    /* FONDO DEL CARRUSEL */
 
     body {
       min-height: 100vh;
@@ -29,33 +29,55 @@
       overflow-x: hidden;
     }
 
-    /* ILUSTRACIONES LATERALES */
+    .carousel-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #111;
+    }
 
-    .side-image {
-      display: block;
-
-      flex: 0 1 auto;
-      width: auto;
-
-      height: 100vh;
+    .carousel-track {
+      display: flex;
+      width: max-content;
       height: 100svh;
 
-      max-width: calc((100vw - 400px) / 2);
+      animation: moveCarousel 100s linear infinite;
+    }
 
-      object-fit: contain;
-      background: #111;
+    .carousel-track img {
+      display: block;
+      flex: 0 0 100svh;
+
+      width: 100svh;
+      height: 100svh;
+
+      object-fit: cover;
+    }
+
+    /* MOVIMIENTO INFINITO HACIA LA DERECHA */
+
+    @keyframes moveCarousel {
+      from {
+        transform: translateX(-50%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
     }
 
     /* PANEL CENTRAL */
 
     .panel {
       position: relative;
+      z-index: 2;
 
       flex: 0 0 400px;
       width: 400px;
 
-      height: 100vh;
-      height: 100svh;
+      min-height: 100vh;
+      min-height: 100svh;
 
       padding: 35px 25px;
 
@@ -124,34 +146,28 @@
     /* ADAPTACIÓN PARA MÓVILES */
 
     @media (max-width: 700px) {
-
-      body {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .side-image {
-        flex: none;
-
-        width: 100%;
-        height: auto;
-
-        max-width: 100%;
-        max-height: 35svh;
-
-        object-fit: contain;
-      }
-
       .panel {
         flex: none;
-
         width: 100%;
-        height: auto;
         min-height: 100svh;
+        height: auto;
 
         padding: 35px 25px;
       }
 
+      .carousel-track img {
+        flex-basis: 100svh;
+        width: 100svh;
+        height: 100svh;
+      }
+    }
+
+    /* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-track {
+        animation: none;
+      }
     }
 
   </style>
@@ -159,13 +175,27 @@
 
 <body>
 
-  <!-- IMAGEN IZQUIERDA: LEONIDAS -->
+  <!-- CARRUSEL DE FONDO -->
 
-  <img
-    class="side-image"
-    src="images/leonidas_el_cazador_2025__by_dranoelon.png"
-    alt="Leonidas"
-  >
+  <div class="carousel-background">
+    <div class="carousel-track">
+
+      <!-- PRIMERA SECUENCIA -->
+
+      <img src="images/bluecore C.png" alt="Bluecore">
+      <img src="images/leonidas C.png" alt="Leonidas">
+      <img src="images/orangecore C.png" alt="Orangecore">
+      <img src="images/redcore C.png" alt="Redcore">
+
+      <!-- SEGUNDA SECUENCIA: REPETICIÓN PARA EL BUCLE -->
+
+      <img src="images/bluecore C.png" alt="Bluecore">
+      <img src="images/leonidas C.png" alt="Leonidas">
+      <img src="images/orangecore C.png" alt="Orangecore">
+      <img src="images/redcore C.png" alt="Redcore">
+
+    </div>
+  </div>
 
   <!-- PANEL CENTRAL -->
 
@@ -189,14 +219,6 @@
     </nav>
 
   </main>
-
-  <!-- IMAGEN DERECHA: BLUECORE -->
-
-  <img
-    class="side-image"
-    src="images/bluecore_final_design_by_dranoelon.png"
-    alt="Bluecore"
-  >
 
 </body>
 </html>
